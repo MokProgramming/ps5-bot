@@ -11,7 +11,7 @@ print("Token-Laenge:", len(TOKEN), "| Chat-ID:", CHAT_ID)
 
 # 1. Direkter Telegram-Test (unabhaengig vom Shop)
 tg = requests.post(
-    f"https://telegram.org{TOKEN}/sendMessage",
+    f"https://api.telegram.org/bot{TOKEN}/sendMessage",
     data={"chat_id": CHAT_ID, "text": "🔔 Test: Telegram-Verbindung steht!"}
 )
 print("Telegram Status:", tg.status_code)
