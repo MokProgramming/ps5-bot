@@ -3,7 +3,7 @@ import requests
 
 # 1. HIER ANPASSEN: Link zur PS5-Produktseite & Text, der NICHT mehr dastehen darf
 URL = "https://www.playstation.com/de-de/ps5/1-tb-disc/?smcid=pdc:de-de:web-pdc-ps5:buttonblock-buy-now&emcid=ot-ps-456951"
-NICHT_VERFUEGBAR_TEXT = "Nicht zum Kauf erhältlich"
+NICHT_VERFUEGBAR_TEXT ="kakapopo" # "Nicht zum Kauf erhältlich"
 
 TOKEN = os.environ["TELEGRAM_TOKEN"]
 CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
