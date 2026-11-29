@@ -2,7 +2,7 @@ import os
 import requests
 
 URL = "https://playstation.com"
-NICHT_VERFUEGBAR_TEXT = "kakapopo"
+NICHT_VERFUEGBAR_TEXT = "Nicht zum Kauf erhältlich"
 
 TOKEN = os.environ["TELEGRAM_TOKEN"].strip()
 CHAT_ID = os.environ["TELEGRAM_CHAT_ID"].strip()
