@@ -3,7 +3,7 @@ import urllib.request
 import urllib.parse
 from playwright.sync_api import sync_playwright
 
-URL = "https://playstation.com"
+URL = "https://www.playstation.com/de-de/ps5/1-tb-disc/?smcid=pdc:de-de:web-pdc-ps5:buttonblock-buy-now&emcid=ot-ps-456951"
 NICHT_VERFUEGBAR_TEXT = "Nicht zum Kauf erhältlich"
 
 TOKEN = os.environ["TELEGRAM_TOKEN"].strip()
