@@ -18,7 +18,7 @@ try:
     if response.status_code == 200 and NICHT_VERFUEGBAR_TEXT.lower() not in response.text.lower():
         nachricht = f"🚨 PS5 eventuell verfügbar!\nHier prüfen: {URL}"
         requests.post(
-            f"https://telegram.org{TOKEN}/sendMessage",
+            f"https://api.telegram.org{TOKEN}/sendMessage",
             data={"chat_id": CHAT_ID, "text": nachricht}
         )
 except Exception as e:
