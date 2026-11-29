@@ -13,17 +13,25 @@ teile = ["https:", "", "api.telegram.org", f"bot{TOKEN}", "sendMessage"]
 tg_url = "/".join(teile)
 
 with sync_playwright() as p:
-    browser = p.chromium.launch()
-    page = browser.new_page(locale="de-DE")
-    page.goto(URL, wait_until="networkidle", timeout=30000)
-    page.wait_for_timeout(3000)
+    browser = p.chromium.launch(args=["--disable-blink-features=AutomationControlled"])
+    context = browser.new_context(
+        locale="de-DE",
+        user_agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
+    )
+    page = context.new_page()
+    page.goto(URL, wait_until="domcontentloaded", timeout=30000)
+    page.wait_for_timeout(5000)
     seiten_text = page.inner_text("body")
+    titel = page.title()
     browser.close()
+
+print("Seitentitel:", titel)
+print("Text-Auszug:", seiten_text[:250].replace("\n", " "))
 
 ist_ausverkauft = NICHT_VERFUEGBAR_TEXT.lower() in seiten_text.lower()
 print("Ausverkauft-Text gefunden?:", ist_ausverkauft)
 
-if not ist_ausverkauft:
+if not ist_ausverkauft and len(seiten_text) > 500:
     daten = urllib.parse.urlencode({
         "chat_id": CHAT_ID,
         "text": f"🚨 PS5 eventuell verfügbar!\n{URL}"
@@ -31,5 +39,3 @@ if not ist_ausverkauft:
     req = urllib.request.Request(tg_url, data=daten)
     with urllib.request.urlopen(req) as resp:
         print("Telegram Status:", resp.status)
-else:
-    print("Status: Weiterhin ausverkauft. Kein Alarm.")
