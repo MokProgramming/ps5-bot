@@ -29,14 +29,14 @@ SHOPS = [
     {
         "name": "MediaMarkt - PS5 Digital Bundle (2 Controller)",
         "url": "https://www.mediamarkt.de/de/product/_sony-playstationr5-digital-edition-2x-dualsenser-wireless-controller-bundle-3020826.html",
-        "ausverkauft_text": "Online nicht verfügbar",
+        "ausverkauft_text": "Online nicht verfügbar|Lieferung nicht möglich|Keine Lieferung|Online ausverkauft|Derzeit nicht lieferbar",
         "kaufbar_text": "In den Warenkorb",
         "max_preis": 670.00
     },
     {
         "name": "MediaMarkt - PS5 Disc Bundle (2 Controller)",
         "url": "https://www.mediamarkt.de/de/product/_sony-playstationr5-2x-dualsenser-wireless-controller-bundle-3020823.html",
-        "ausverkauft_text": "Online nicht verfügbar",
+        "ausverkauft_text": "Online nicht verfügbar|Lieferung nicht möglich|Keine Lieferung|Online ausverkauft|Derzeit nicht lieferbar",
         "kaufbar_text": "In den Warenkorb",
         "max_preis": 705.00
     },
@@ -45,14 +45,14 @@ SHOPS = [
     {
         "name": "Saturn - PS5 Digital Bundle (2 Controller)",
         "url": "https://www.saturn.de/de/product/_sony-playstationr5-digital-edition-2x-dualsenser-wireless-controller-bundle-3020826.html",
-        "ausverkauft_text": "Online nicht verfügbar",
+        "ausverkauft_text": "Online nicht verfügbar|Lieferung nicht möglich|Keine Lieferung|Online ausverkauft|Derzeit nicht lieferbar",
         "kaufbar_text": "In den Warenkorb",
         "max_preis": 670.00
     },
     {
         "name": "Saturn - PS5 Disc Bundle (2 Controller)",
         "url": "https://www.saturn.de/de/product/_sony-playstationr5-2x-dualsenser-wireless-controller-bundle-3020823.html",
-        "ausverkauft_text": "Online nicht verfügbar",
+        "ausverkauft_text": "Online nicht verfügbar|Lieferung nicht möglich|Keine Lieferung|Online ausverkauft|Derzeit nicht lieferbar",
         "kaufbar_text": "In den Warenkorb",
         "max_preis": 705.00
     }
@@ -99,7 +99,7 @@ with sync_playwright() as p:
             page.wait_for_timeout(5000)
             
             seiten_text = page.inner_text("body")
-            ist_ausverkauft = shop["ausverkauft_text"].lower() in seiten_text.lower()
+            ist_ausverkauft = any(t.strip().lower() in seiten_text.lower()
             ist_kaufbar = shop["kaufbar_text"].lower() in seiten_text.lower()
 
             if "max_preis" in shop:
