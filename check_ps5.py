@@ -31,7 +31,7 @@ SHOPS = [
         "url": "https://www.mediamarkt.de/de/product/_sony-playstationr5-digital-edition-2x-dualsenser-wireless-controller-bundle-3020826.html",
         "ausverkauft_text": "Online nicht verfügbar",
         "kaufbar_text": "In den Warenkorb",
-        "max_preis": 605.00
+        "max_preis": 670.00
     },
     {
         "name": "MediaMarkt - PS5 Disc Bundle (2 Controller)",
@@ -47,7 +47,7 @@ SHOPS = [
         "url": "https://www.saturn.de/de/product/_sony-playstationr5-digital-edition-2x-dualsenser-wireless-controller-bundle-3020826.html",
         "ausverkauft_text": "Online nicht verfügbar",
         "kaufbar_text": "In den Warenkorb",
-        "max_preis": 605.00
+        "max_preis": 670.00
     },
     {
         "name": "Saturn - PS5 Disc Bundle (2 Controller)",
