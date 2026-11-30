@@ -141,11 +141,11 @@ with sync_playwright() as p:
     for shop in SHOPS:
         try:
             page.goto(shop["url"], wait_until="domcontentloaded", timeout=45000)
-            page.wait_for_timeout(5000)
+            page.wait_for_timeout(1500)
             
             seiten_text = page.inner_text("body")
             ist_ausverkauft = any(t.strip().lower() in seiten_text.lower() for t in shop["ausverkauft_text"].split("|"))
-            ist_kaufbar = shop["kaufbar_text"].lower() in seiten_text.lower()
+            ist_kaufbar = any(t.strip().lower() in seiten_text.lower() for t in shop["kaufbar_text"].split("|"))
 
             if "max_preis" in shop:
                 aktueller_preis = finde_preis(seiten_text)
