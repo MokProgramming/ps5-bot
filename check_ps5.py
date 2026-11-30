@@ -6,19 +6,19 @@ from playwright.sync_api import sync_playwright
 SHOPS = [
     {
         "name": "PlayStation®5 Konsole - 1 TB",
-        "url": "https://playstation.com",
+        "url": "https://www.playstation.com/de-de/ps5/1-tb-disc/",
         "ausverkauft_text": "Nicht zum Kauf erhältlich",
         "kaufbar_text": "In den Einkaufswagen"
     },
     {
         "name": "Paket: PlayStation®5 Konsole 1 TB - zwei DualSense Controller",
-        "url": "https://playstation.comproduct/two-dualsense-wireless-controllers-bundle/",
+        "url": "https://www.playstation.com/de-de/ps5/1-tb-disc/product/two-dualsense-wireless-controllers-bundle/",
         "ausverkauft_text": "Nicht zum Kauf erhältlich",
         "kaufbar_text": "In den Einkaufswagen"
     },
     {
         "name": "PlayStation®5 Pro Konsole - 2 TB",
-        "url": "https://playstation.com",
+        "url": "https://www.playstation.com/de-de/ps5/ps5-pro/buy-now/",
         "ausverkauft_text": "Nicht zum Kauf erhältlich",
         "kaufbar_text": "In den Einkaufswagen"
     }
