@@ -58,8 +58,11 @@ SHOPS = [
     }
 ]
 
-TOKEN = os.environ["TELEGRAM_TOKEN"].strip()
-CHAT_ID = os.environ["TELEGRAM_CHAT_ID"].strip()
+TOKEN = os.environ["TELEGRAM_TOKEN"].strip().replace("\n", "").replace("\r", "")
+if TOKEN.startswith("bot"):
+    TOKEN = TOKEN[3:]
+
+CHAT_ID = os.environ["TELEGRAM_CHAT_ID"].strip().replace("\n", "").replace("\r", "")
 TG_URL = f"https://telegram.org{TOKEN}/sendMessage"
 
 def sende_telegram(text):
