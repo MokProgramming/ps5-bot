@@ -1,50 +1,60 @@
 import os
+import re
 import urllib.request
 import urllib.parse
 from playwright.sync_api import sync_playwright
 
 SHOPS = [
+    # --- PLAYSTATION DIRECT (Immer offizielle UVP) ---
     {
-        "name": "PlayStation®5 Konsole - 1 TB",
+        "name": "PS Direct - PS5 Konsole (1 TB Disc)",
         "url": "https://www.playstation.com/de-de/ps5/1-tb-disc/",
         "ausverkauft_text": "Nicht zum Kauf erhältlich",
         "kaufbar_text": "In den Einkaufswagen"
     },
     {
-        "name": "Paket: PlayStation®5 Konsole 1 TB - zwei DualSense Controller",
+        "name": "PS Direct - PS5 Bundle (2 Controller)",
         "url": "https://www.playstation.com/de-de/ps5/1-tb-disc/product/two-dualsense-wireless-controllers-bundle/",
         "ausverkauft_text": "Nicht zum Kauf erhältlich",
         "kaufbar_text": "In den Einkaufswagen"
     },
     {
-        "name": "PlayStation®5 Pro Konsole - 2 TB",
+        "name": "PS Direct - PS5 Pro (2 TB)",
         "url": "https://www.playstation.com/de-de/ps5/ps5-pro/buy-now/",
         "ausverkauft_text": "Nicht zum Kauf erhältlich",
         "kaufbar_text": "In den Einkaufswagen"
     },
+
+    # --- MEDIAMARKT (Mit UVP-Filter gegen teure Drittanbieter) ---
     {
-        "name": "SONY PlayStation®5 - Digital-Edition - 2x DualSense® Wireless-Controller Bundle",
+        "name": "MediaMarkt - PS5 Digital Bundle (2 Controller)",
         "url": "https://www.mediamarkt.de/de/product/_sony-playstationr5-digital-edition-2x-dualsenser-wireless-controller-bundle-3020826.html",
-        "ausverkauft_text": "Leider keine Lieferung möglich",
-        "kaufbar_text": "Lieferung nach Hause"
+        "ausverkauft_text": "Online nicht verfügbar",
+        "kaufbar_text": "In den Warenkorb",
+        "max_preis": 605.00
     },
     {
-        "name": "SONY PlayStation®5 - Digital-Edition - 2x DualSense® Wireless-Controller Bundle",
+        "name": "MediaMarkt - PS5 Disc Bundle (2 Controller)",
         "url": "https://www.mediamarkt.de/de/product/_sony-playstationr5-2x-dualsenser-wireless-controller-bundle-3020823.html",
-        "ausverkauft_text": "Leider keine Lieferung möglich",
-        "kaufbar_text": "Lieferung nach Hause"
+        "ausverkauft_text": "Online nicht verfügbar",
+        "kaufbar_text": "In den Warenkorb",
+        "max_preis": 705.00
     },
+
+    # --- SATURN (Mit UVP-Filter gegen teure Drittanbieter) ---
     {
-        "name": "SONY PlayStation®5 - Digital-Edition - 2x DualSense® Wireless-Controller Bundle",
+        "name": "Saturn - PS5 Digital Bundle (2 Controller)",
         "url": "https://www.saturn.de/de/product/_sony-playstationr5-digital-edition-2x-dualsenser-wireless-controller-bundle-3020826.html",
-        "ausverkauft_text": "Leider keine Lieferung möglich",
-        "kaufbar_text": "Lieferung nach Hause"
+        "ausverkauft_text": "Online nicht verfügbar",
+        "kaufbar_text": "In den Warenkorb",
+        "max_preis": 605.00
     },
     {
-        "name": "SONY PlayStation®5 - Digital-Edition - 2x DualSense® Wireless-Controller Bundle",
+        "name": "Saturn - PS5 Disc Bundle (2 Controller)",
         "url": "https://www.saturn.de/de/product/_sony-playstationr5-2x-dualsenser-wireless-controller-bundle-3020823.html",
-        "ausverkauft_text": "Leider keine Lieferung möglich",
-        "kaufbar_text": "Lieferung nach Hause"
+        "ausverkauft_text": "Online nicht verfügbar",
+        "kaufbar_text": "In den Warenkorb",
+        "max_preis": 705.00
     }
 ]
 
@@ -61,30 +71,49 @@ def sende_telegram(text):
     req = urllib.request.Request(TG_URL, data=daten)
     urllib.request.urlopen(req)
 
+def finde_preis(text):
+    treffer = re.findall(r'(\d{3,4})[.,](\d{2})\s*€|€\s*(\d{3,4})[.,](\d{2})', text)
+    preise = []
+    for t in treffer:
+        if t:
+            preise.append(float(f"{t}.{t}"))
+        elif t:
+            preise.append(float(f"{t}.{t}"))
+    konsolen_preise = [p for p in preise if p >= 350]
+    return min(konsolen_preise) if konsolen_preise else None
+
 with sync_playwright() as p:
     browser = p.chromium.launch(args=["--disable-blink-features=AutomationControlled"])
     context = browser.new_context(
         locale="de-DE",
         user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36"
     )
-    
-    context.route("**/*.{png,jpg,jpeg,gif,webp,svg,mp4,woff,woff2}", lambda route: route.abort())
     page = context.new_page()
 
     for shop in SHOPS:
         try:
-            page.goto(shop["url"], wait_until="domcontentloaded", timeout=25000)
-            page.wait_for_timeout(3000)
+            page.goto(shop["url"], wait_until="domcontentloaded", timeout=30000)
+            page.wait_for_timeout(5000)
             
             seiten_text = page.inner_text("body")
             ist_ausverkauft = shop["ausverkauft_text"].lower() in seiten_text.lower()
             ist_kaufbar = shop["kaufbar_text"].lower() in seiten_text.lower()
 
-            print(f"[{shop['name']}] Ausverkauft: {ist_ausverkauft} | Kauf-Button da: {ist_kaufbar}")
+            if "max_preis" in shop:
+                aktueller_preis = finde_preis(seiten_text)
+                preis_ok = (aktueller_preis is not None) and (aktueller_preis <= shop["max_preis"])
+                preis_info = f" | Preis: {aktueller_preis} € (Limit: {shop['max_preis']} €)"
+            else:
+                aktueller_preis = None
+                preis_ok = True
+                preis_info = ""
 
-            if ist_kaufbar and not ist_ausverkauft:
+            print(f"[{shop['name']}] Ausverkauft: {ist_ausverkauft} | Kaufbar: {ist_kaufbar}{preis_info}")
+
+            if ist_kaufbar and not ist_ausverkauft and preis_ok:
+                preis_zeile = f"\n💰 Preis: {aktueller_preis:.2f} €" if aktueller_preis else ""
                 nachricht = (
-                    f"🚨 VERFÜGBAR: {shop['name']}\n\n"
+                    f"🚨 VERFÜGBAR: {shop['name']}{preis_zeile}\n\n"
                     f"Jetzt schnell zugreifen:\n{shop['url']}"
                 )
                 sende_telegram(nachricht)
