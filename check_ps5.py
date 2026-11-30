@@ -8,19 +8,19 @@ SHOPS = [
     # --- PLAYSTATION DIRECT (Immer offizielle UVP) ---
     {
         "name": "PS Direct - PS5 Konsole (1 TB Disc)",
-        "url": "https://www.playstation.com/de-de/ps5/1-tb-disc/",
+        "url": "https://playstation.com",
         "ausverkauft_text": "Nicht zum Kauf erhältlich",
         "kaufbar_text": "In den Einkaufswagen"
     },
     {
         "name": "PS Direct - PS5 Bundle (2 Controller)",
-        "url": "https://www.playstation.com/de-de/ps5/1-tb-disc/product/two-dualsense-wireless-controllers-bundle/",
+        "url": "https://playstation.comproduct/two-dualsense-wireless-controllers-bundle/",
         "ausverkauft_text": "Nicht zum Kauf erhältlich",
         "kaufbar_text": "In den Einkaufswagen"
     },
     {
         "name": "PS Direct - PS5 Pro (2 TB)",
-        "url": "https://www.playstation.com/de-de/ps5/ps5-pro/buy-now/",
+        "url": "https://playstation.com",
         "ausverkauft_text": "Nicht zum Kauf erhältlich",
         "kaufbar_text": "In den Einkaufswagen"
     },
@@ -28,14 +28,14 @@ SHOPS = [
     # --- MEDIAMARKT (Mit UVP-Filter gegen teure Drittanbieter) ---
     {
         "name": "MediaMarkt - PS5 Digital Bundle (2 Controller)",
-        "url": "https://www.mediamarkt.de/de/product/_sony-playstationr5-digital-edition-2x-dualsenser-wireless-controller-bundle-3020826.html",
+        "url": "https://mediamarkt.de",
         "ausverkauft_text": "Online nicht verfügbar",
         "kaufbar_text": "In den Warenkorb",
-        "max_preis": 670.00
+        "max_preis": 605.00
     },
     {
         "name": "MediaMarkt - PS5 Disc Bundle (2 Controller)",
-        "url": "https://www.mediamarkt.de/de/product/_sony-playstationr5-2x-dualsenser-wireless-controller-bundle-3020823.html",
+        "url": "https://mediamarkt.de",
         "ausverkauft_text": "Online nicht verfügbar",
         "kaufbar_text": "In den Warenkorb",
         "max_preis": 705.00
@@ -44,14 +44,14 @@ SHOPS = [
     # --- SATURN (Mit UVP-Filter gegen teure Drittanbieter) ---
     {
         "name": "Saturn - PS5 Digital Bundle (2 Controller)",
-        "url": "https://www.saturn.de/de/product/_sony-playstationr5-digital-edition-2x-dualsenser-wireless-controller-bundle-3020826.html",
+        "url": "https://saturn.de",
         "ausverkauft_text": "Online nicht verfügbar",
         "kaufbar_text": "In den Warenkorb",
-        "max_preis": 670.00
+        "max_preis": 605.00
     },
     {
         "name": "Saturn - PS5 Disc Bundle (2 Controller)",
-        "url": "https://www.saturn.de/de/product/_sony-playstationr5-2x-dualsenser-wireless-controller-bundle-3020823.html",
+        "url": "https://saturn.de",
         "ausverkauft_text": "Online nicht verfügbar",
         "kaufbar_text": "In den Warenkorb",
         "max_preis": 705.00
@@ -75,10 +75,10 @@ def finde_preis(text):
     treffer = re.findall(r'(\d{3,4})[.,](\d{2})\s*€|€\s*(\d{3,4})[.,](\d{2})', text)
     preise = []
     for t in treffer:
-        if t:
-            preise.append(float(f"{t}.{t}"))
-        elif t:
-            preise.append(float(f"{t}.{t}"))
+        if t[0]:
+            preise.append(float(f"{t[0]}.{t[1]}"))
+        elif t[2]:
+            preise.append(float(f"{t[2]}.{t[3]}"))
     konsolen_preise = [p for p in preise if p >= 350]
     return min(konsolen_preise) if konsolen_preise else None
 
@@ -92,7 +92,7 @@ with sync_playwright() as p:
 
     for shop in SHOPS:
         try:
-            page.goto(shop["url"], wait_until="domcontentloaded", timeout=30000)
+            page.goto(shop["url"], wait_until="domcontentloaded", timeout=45000)
             page.wait_for_timeout(5000)
             
             seiten_text = page.inner_text("body")
@@ -122,3 +122,4 @@ with sync_playwright() as p:
             print(f"[{shop['name']}] Fehler beim Laden: {e}")
 
     browser.close()
+
