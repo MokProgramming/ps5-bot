@@ -63,6 +63,43 @@ SHOPS = [
         "ausverkauft_text": "Leider konnten wir|0 Artikel|Keine treffer",
         "kaufbar_text": "Playstation|bis bei dir|€",
         "max_preis": 805.00
+    },
+
+    # --- AMAZON (Mit UVP-Filter gegen teure Drittanbieter) ---
+    {
+        "name": "AMAZON - PS5 Digital Bundle (2 Controller)",
+        "url": "https://www.amazon.de/Playstation%C2%AE5-1-DualSense%C2%AE-Wireless-Controller-Bundle/dp/B0FX62FJM5/ref=sr_1_1?__mk_de_DE=%C3%85M%C3%85%C5%BD%C3%95%C3%91&crid=93YQ9HFGM0VF&dib=eyJ2IjoiMSJ9.gS5OQ3Unj6psZyBDEiRPLx8MOUt45U3XqjsnU-u1yzUjBpCjFmmQBE-OUNozgM7rLW4uty_VJGNrrUPXCvqF5r3fvAW1HQqDa3TxN7s6kIfw6KQm3dLp9u3Z_57vo_XZTVDoninuoMWwC3kDUKz-JzVOr5phdwx7bUeD285lxMcP8AjCwFivHE6pveeSEQG9oB6QfPHeZ_JtQA3FCRwq3Ek4eQmsvHUGOsTBoGdvHB4.k6oGYiYpU_PU-3qfnSoaTH9jkUPqbEBupJiYClHdHCQ&dib_tag=se&keywords=ps5&qid=1796049702&refinements=p_123%3A358345&rnid=91049101031&sprefix=ps5%2Caps%2C195&sr=8-1&th=1",
+        "ausverkauft_text": "Hoher Preis|Alle Angebote|Derzeit nicht verfügbar|Kaufen Gebraucht|Gebraucht",
+        "kaufbar_text": "In den Einkaufswagen|Jetzt kaufen",
+        "max_preis": 670.00
+    },
+    {
+        "name": "AMAZON - PS5 Disc Bundle (2 Controller)",
+        "url": "https://www.amazon.de/Playstation%C2%AE5-1-DualSense%C2%AE-Wireless-Controller-Bundle/dp/B0FX5ZLTB3/ref=sr_1_1?__mk_de_DE=%C3%85M%C3%85%C5%BD%C3%95%C3%91&crid=93YQ9HFGM0VF&dib=eyJ2IjoiMSJ9.gS5OQ3Unj6psZyBDEiRPLx8MOUt45U3XqjsnU-u1yzUjBpCjFmmQBE-OUNozgM7rLW4uty_VJGNrrUPXCvqF5r3fvAW1HQqDa3TxN7s6kIfw6KQm3dLp9u3Z_57vo_XZTVDoninuoMWwC3kDUKz-JzVOr5phdwx7bUeD285lxMcP8AjCwFivHE6pveeSEQG9oB6QfPHeZ_JtQA3FCRwq3Ek4eQmsvHUGOsTBoGdvHB4.k6oGYiYpU_PU-3qfnSoaTH9jkUPqbEBupJiYClHdHCQ&dib_tag=se&keywords=ps5&qid=1796049702&refinements=p_123%3A358345&rnid=91049101031&sprefix=ps5%2Caps%2C195&sr=8-1&th=1",
+        "ausverkauft_text": "Hoher Preis|Alle Angebote|Derzeit nicht verfügbar|Kaufen Gebraucht|Gebraucht",
+        "kaufbar_text": "In den Einkaufswagen|Jetzt kaufen",
+        "max_preis": 705.00
+    },
+    {
+        "name": "AMAZON - PS5 Standart Disc ",
+        "url": "https://www.amazon.de/Playstation-CFI-2116-Playstation%C2%AE5-Konsole-1TB/dp/B0FP2S1MNB/ref=sr_1_2?__mk_de_DE=%C3%85M%C3%85%C5%BD%C3%95%C3%91&crid=93YQ9HFGM0VF&dib=eyJ2IjoiMSJ9.gS5OQ3Unj6psZyBDEiRPLx8MOUt45U3XqjsnU-u1yzUjBpCjFmmQBE-OUNozgM7rLW4uty_VJGNrrUPXCvqF5r3fvAW1HQqDa3TxN7s6kIfw6KQm3dLp9u3Z_57vo_XZTVDoninuoMWwC3kDUKz-JzVOr5phdwx7bUeD285lxMcP8AjCwFivHE6pveeSEQG9oB6QfPHeZ_JtQA3FCRwq3Ek4eQmsvHUGOsTBoGdvHB4.k6oGYiYpU_PU-3qfnSoaTH9jkUPqbEBupJiYClHdHCQ&dib_tag=se&keywords=ps5&qid=1796049702&refinements=p_123%3A358345&rnid=91049101031&sprefix=ps5%2Caps%2C195&sr=8-2",
+        "ausverkauft_text": "Hoher Preis|Alle Angebote|Derzeit nicht verfügbar|Kaufen Gebraucht|Gebraucht",
+        "kaufbar_text": "In den Einkaufswagen|Jetzt kaufen",
+        "max_preis": 705.00
+    },
+    {
+        "name": "AMAZON - PS5 Standart Digital ",
+        "url": "https://www.amazon.de/Playstation-CFI-2116-Playstation%C2%AE5-Konsole-1TB/dp/B0FN7ZG39D/ref=sr_1_2?__mk_de_DE=%C3%85M%C3%85%C5%BD%C3%95%C3%91&crid=93YQ9HFGM0VF&dib=eyJ2IjoiMSJ9.gS5OQ3Unj6psZyBDEiRPLx8MOUt45U3XqjsnU-u1yzUjBpCjFmmQBE-OUNozgM7rLW4uty_VJGNrrUPXCvqF5r3fvAW1HQqDa3TxN7s6kIfw6KQm3dLp9u3Z_57vo_XZTVDoninuoMWwC3kDUKz-JzVOr5phdwx7bUeD285lxMcP8AjCwFivHE6pveeSEQG9oB6QfPHeZ_JtQA3FCRwq3Ek4eQmsvHUGOsTBoGdvHB4.k6oGYiYpU_PU-3qfnSoaTH9jkUPqbEBupJiYClHdHCQ&dib_tag=se&keywords=ps5&qid=1796049702&refinements=p_123%3A358345&rnid=91049101031&sprefix=ps5%2Caps%2C195&sr=8-2&th=1",
+        "ausverkauft_text": "Hoher Preis|Alle Angebote|Derzeit nicht verfügbar|Kaufen Gebraucht|Gebraucht",
+        "kaufbar_text": "In den Einkaufswagen|Jetzt kaufen",
+        "max_preis": 705.00
+    },
+    {
+        "name": "AMAZON - PS5 Pro ",
+        "url": "https://www.amazon.de/Playstation-CFI-2116-Playstation%C2%AE5-Konsole-1TB/dp/B0FRYBZR91/ref=sr_1_2?__mk_de_DE=%C3%85M%C3%85%C5%BD%C3%95%C3%91&crid=93YQ9HFGM0VF&dib=eyJ2IjoiMSJ9.gS5OQ3Unj6psZyBDEiRPLx8MOUt45U3XqjsnU-u1yzUjBpCjFmmQBE-OUNozgM7rLW4uty_VJGNrrUPXCvqF5r3fvAW1HQqDa3TxN7s6kIfw6KQm3dLp9u3Z_57vo_XZTVDoninuoMWwC3kDUKz-JzVOr5phdwx7bUeD285lxMcP8AjCwFivHE6pveeSEQG9oB6QfPHeZ_JtQA3FCRwq3Ek4eQmsvHUGOsTBoGdvHB4.k6oGYiYpU_PU-3qfnSoaTH9jkUPqbEBupJiYClHdHCQ&dib_tag=se&keywords=ps5&qid=1796049702&refinements=p_123%3A358345&rnid=91049101031&sprefix=ps5%2Caps%2C195&sr=8-2&th=1",
+        "ausverkauft_text": "Hoher Preis|Alle Angebote|Derzeit nicht verfügbar|Kaufen Gebraucht|Gebraucht",
+        "kaufbar_text": "In den Einkaufswagen|Jetzt kaufen",
+        "max_preis": 805.00
     }
 ]
 
