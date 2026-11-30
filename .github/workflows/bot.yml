@@ -1,8 +1,6 @@
 name: PS5 Verfuegbarkeits Check
 
 on:
-  schedule:
-    - cron: '*/5 * * * *'
   workflow_dispatch:
 
 jobs:
