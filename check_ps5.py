@@ -99,7 +99,7 @@ with sync_playwright() as p:
             page.wait_for_timeout(5000)
             
             seiten_text = page.inner_text("body")
-            ist_ausverkauft = any(t.strip().lower() in seiten_text.lower()
+            ist_ausverkauft = any(t.strip().lower() in seiten_text.lower() for t in shop["ausverkauft_text"].split("|"))
             ist_kaufbar = shop["kaufbar_text"].lower() in seiten_text.lower()
 
             if "max_preis" in shop:
