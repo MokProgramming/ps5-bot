@@ -8,7 +8,7 @@ SHOPS = [
     {
         "name": "PlayStation®5 Konsole - 1 TB",
         "url": "https://www.playstation.com/de-de/ps5/1-tb-disc/?smcid=pdc:de-de:web-pdc-ps5:buttonblock-buy-now&emcid=ot-ps-456951",
-        "ausverkauft_text": "huhu"
+        "ausverkauft_text": "Nicht zum Kauf erhältlich"
     },
     {
         "name": "Paket: PlayStation®5 Konsole 1 TB - zwei DualSense® Wireless Controller",
