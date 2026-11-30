@@ -21,6 +21,30 @@ SHOPS = [
         "url": "https://www.playstation.com/de-de/ps5/ps5-pro/buy-now/",
         "ausverkauft_text": "Nicht zum Kauf erhältlich",
         "kaufbar_text": "In den Einkaufswagen"
+    },
+    {
+        "name": "SONY PlayStation®5 - Digital-Edition - 2x DualSense® Wireless-Controller Bundle",
+        "url": "https://www.mediamarkt.de/de/product/_sony-playstationr5-digital-edition-2x-dualsenser-wireless-controller-bundle-3020826.html",
+        "ausverkauft_text": "Leider keine Lieferung möglich",
+        "kaufbar_text": "Lieferung nach Hause"
+    },
+    {
+        "name": "SONY PlayStation®5 - Digital-Edition - 2x DualSense® Wireless-Controller Bundle",
+        "url": "https://www.mediamarkt.de/de/product/_sony-playstationr5-2x-dualsenser-wireless-controller-bundle-3020823.html",
+        "ausverkauft_text": "Leider keine Lieferung möglich",
+        "kaufbar_text": "Lieferung nach Hause"
+    },
+    {
+        "name": "SONY PlayStation®5 - Digital-Edition - 2x DualSense® Wireless-Controller Bundle",
+        "url": "https://www.saturn.de/de/product/_sony-playstationr5-digital-edition-2x-dualsenser-wireless-controller-bundle-3020826.html",
+        "ausverkauft_text": "Leider keine Lieferung möglich",
+        "kaufbar_text": "Lieferung nach Hause"
+    },
+    {
+        "name": "SONY PlayStation®5 - Digital-Edition - 2x DualSense® Wireless-Controller Bundle",
+        "url": "https://www.saturn.de/de/product/_sony-playstationr5-2x-dualsenser-wireless-controller-bundle-3020823.html",
+        "ausverkauft_text": "Leider keine Lieferung möglich",
+        "kaufbar_text": "Lieferung nach Hause"
     }
 ]
 
