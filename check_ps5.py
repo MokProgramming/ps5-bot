@@ -63,7 +63,7 @@ if TOKEN.startswith("bot"):
     TOKEN = TOKEN[3:]
 
 CHAT_ID = os.environ["TELEGRAM_CHAT_ID"].strip().replace("\n", "").replace("\r", "")
-TG_URL = f"https://telegram.org{TOKEN}/sendMessage"
+TG_URL = f"https://api.telegram.org/bot{TOKEN}/sendMessage"
 
 def sende_telegram(text):
     daten = urllib.parse.urlencode({
