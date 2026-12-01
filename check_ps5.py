@@ -91,12 +91,24 @@ if TOKEN.startswith("bot"):
 CHAT_ID = os.environ["TELEGRAM_CHAT_ID"].strip().replace("\n", "").replace("\r", "")
 TG_URL = f"https://api.telegram.org/bot{TOKEN}/sendMessage"
 
-def sende_telegram(text):
+def sende_telegram(shop_name, url, preis=None):
+    preis_zeile = f"\n💰 Preis: {preis:.2f} €" if preis else ""
+    nachricht = f"🚨 VERFÜGBAR: {shop_name}{preis_zeile}\n\nSofort auf den Button tippen:"
+
+    buttons = [[{"text": "🛒 Jetzt zum Shop & Kaufen", "url": url}]]
+    
+    if "mediamarkt.de" in url:
+        buttons.append([{"text": "⚡ Direkt zur MediaMarkt-Kasse", "url": "https://mediamarkt.de"}])
+    elif "saturn.de" in url:
+        buttons.append([{"text": "⚡ Direkt zur Saturn-Kasse", "url": "https://saturn.de"}])
+
     daten = urllib.parse.urlencode({
         "chat_id": CHAT_ID,
-        "text": text,
-        "disable_web_page_preview": "false"
+        "text": nachricht,
+        "disable_web_page_preview": "true",
+        "reply_markup": json.dumps({"inline_keyboard": buttons})
     }).encode()
+    
     req = urllib.request.Request(TG_URL, data=daten)
     urllib.request.urlopen(req)
 
@@ -117,7 +129,6 @@ with sync_playwright() as p:
         locale="de-DE",
         user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36"
     )
-    # Bilder, Medien und Schriftarten blockieren für schnelleres Laden
     context.route("**/*", lambda route: route.abort() if route.request.resource_type in ["image", "media", "font"] else route.continue_())
     page = context.new_page()
 
@@ -163,12 +174,7 @@ with sync_playwright() as p:
             print(f"[{shop['name']}] Ausverkauft: {ist_ausverkauft} | Kaufbar: {ist_kaufbar}{preis_info}")
 
             if ist_kaufbar and not ist_ausverkauft and preis_ok:
-                preis_zeile = f"\n💰 Preis: {aktueller_preis:.2f} €" if aktueller_preis else ""
-                nachricht = (
-                    f"🚨 VERFÜGBAR: {shop['name']}{preis_zeile}\n\n"
-                    f"Jetzt schnell zugreifen:\n{shop['url']}"
-                )
-                sende_telegram(nachricht)
+                sende_telegram(shop["name"], shop["url"], aktueller_preis)
                 
         except Exception as e:
             print(f"[{shop['name']}] Fehler beim Laden: {e}")
