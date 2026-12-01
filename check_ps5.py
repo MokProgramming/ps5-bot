@@ -65,30 +65,21 @@ SHOPS = [
         "kaufbar_text": "PlayStation 5|PS5",
         "max_preis": 805.00
     },
-        # --- EURONICS (Kategorie-Überwachung mit UVP-Filter) ---
+    # --- ALTERNATE (PS5 Konsolen & Zubehör Kategorie mit Preisfilter) ---
     {
-        "name": "Euronics - PS5 Konsolen Kategorie",
-        "url": "https://www.euronics.de/spiele-und-konsolen-film-und-musik/playstation-5/spielekonsole/",
-        "ausverkauft_text": "Für die Filterung wurden keine Ergebnisse gefunden|leider nicht verfügbar|ausverkauft",
-        "kaufbar_text": "PlayStation 5|PS5",
+        "name": "Alternate - PS5 Konsolen Kategorie",
+        "url": "https://www.alternate.de/Gaming/PS5",
+        "ausverkauft_text": "Aktuell nicht lieferbar|Nicht auf Lager|Ausverkauft",
+        "kaufbar_text": "Auf Lager|Lieferbar|In den Warenkorb",
         "max_preis": 805.00
     },
 
-    # --- MÜLLER (Kategorie-Überwachung) ---
+    # --- COOLBLUE (PS5 Konsolen Kategorie) ---
     {
-        "name": "Müller - PS5 Konsolen & Zubehör",
-        "url": "https://www.mueller.de/c/multi-media/playstation-5/",
-        "ausverkauft_text": "keine Artikel gefunden|online nicht verfügbar|ausverkauft",
-        "kaufbar_text": "Konsole",
-        "max_preis": 805.00
-    },
-
-    # --- SMYTHS TOYS (Kategorie-Überwachung) ---
-    {
-        "name": "Smyths Toys - PS5 Konsolen",
-        "url": "https://www.smythstoys.com/de/de-de/gaming/playstation/playstation-5-konsole-und-zubehoer/c/SM10040503",
-        "ausverkauft_text": "Nicht auf Lager|Ausverkauft|Derzeit nicht verfügbar",
-        "kaufbar_text": "PS5 Konsole",
+        "name": "Coolblue - PS5 Konsolen Kategorie",
+        "url": "https://www.coolblue.de/konsolen/playstation5",
+        "ausverkauft_text": "Vorübergehend ausverkauft|Nicht vorrätig",
+        "kaufbar_text": "Morgen geliefert|In den Einkaufswagen",
         "max_preis": 805.00
     }
 ]
