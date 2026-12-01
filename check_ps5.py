@@ -74,11 +74,11 @@ SHOPS = [
         "max_preis": 805.00
     },
 
-    # --- COOLBLUE (PS5 Konsolen Kategorie) ---
+        # --- COOLBLUE (PS5 Konsolen Kategorie) ---
     {
         "name": "Coolblue - PS5 Konsolen Kategorie",
-        "url": "https://www.coolblue.de/konsolen/playstation5",
-        "ausverkauft_text": "Vorübergehend ausverkauft|Nicht vorrätig",
+        "url": "https://coolblue.de",
+        "ausverkauft_text": "KEIN_TREFFER_DUMMY",
         "kaufbar_text": "Morgen geliefert|In den Einkaufswagen",
         "max_preis": 805.00
     }
