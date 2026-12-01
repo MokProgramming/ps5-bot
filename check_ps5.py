@@ -136,12 +136,15 @@ with sync_playwright() as p:
         locale="de-DE",
         user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36"
     )
+    # Bilder, Medien und Schriftarten blockieren für schnelleres Laden
+    context.route("**/*", lambda route: route.abort() if route.request.resource_type in ["image", "media", "font"] else route.continue_())
     page = context.new_page()
 
     for shop in SHOPS:
         try:
-            page.goto(shop["url"], wait_until="domcontentloaded", timeout=45000)
-            page.wait_for_timeout(1500)
+            page.goto(shop["url"], wait_until="domcontentloaded", timeout=30000)
+            wartezeit = 3000 if ("mediamarkt" in shop["url"] or "saturn" in shop["url"]) else 1500
+            page.wait_for_timeout(wartezeit)
             
             seiten_text = page.inner_text("body")
             ist_ausverkauft = any(t.strip().lower() in seiten_text.lower() for t in shop["ausverkauft_text"].split("|"))
@@ -155,6 +158,26 @@ with sync_playwright() as p:
                 aktueller_preis = None
                 preis_ok = True
                 preis_info = ""
+
+            # Echter Warenkorb-Test gegen Phantom-Bestände bei MediaMarkt & Saturn
+            if ("mediamarkt" in shop["url"] or "saturn" in shop["url"]) and ist_kaufbar and not ist_ausverkauft and preis_ok:
+                cookie_btn = page.locator("button:has-text('Alle akzeptieren'), button:has-text('Zustimmen')").first
+                if cookie_btn.count() > 0:
+                    try:
+                        cookie_btn.click(timeout=2000)
+                    except:
+                        pass
+
+                warenkorb_btn = page.locator("button:has-text('In den Warenkorb')").first
+                if warenkorb_btn.count() > 0 and warenkorb_btn.is_enabled():
+                    warenkorb_btn.click()
+                    page.wait_for_timeout(2500)
+                    neuer_text = page.inner_text("body").lower()
+                    if "nicht mehr verfügbar" in neuer_text or "leider nicht" in neuer_text or "fehler" in neuer_text:
+                        ist_kaufbar = False
+                        print(f"[{shop['name']}] Phantom-Bestand erkannt (Warenkorb-Test fehlgeschlagen)!")
+                else:
+                    ist_kaufbar = False
 
             print(f"[{shop['name']}] Ausverkauft: {ist_ausverkauft} | Kaufbar: {ist_kaufbar}{preis_info}")
 
@@ -170,4 +193,3 @@ with sync_playwright() as p:
             print(f"[{shop['name']}] Fehler beim Laden: {e}")
 
     browser.close()
-
