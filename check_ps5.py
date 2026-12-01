@@ -55,6 +55,41 @@ SHOPS = [
         "ausverkauft_text": "Online nicht verfügbar|Lieferung nicht möglich|Keine Lieferung|Online ausverkauft|Derzeit nicht lieferbar|Dieser Artikel ist bald wieder verfügbar",
         "kaufbar_text": "In den Warenkorb",
         "max_preis": 705.00
+    },    
+    
+    # --- EXPERT (Kategorie-Überwachung) ---
+    {
+        "name": "Expert - PS5 Konsolen Kategorie",
+        "url": "https://expert.de",
+        "ausverkauft_text": "KEIN_TREFFER_DUMMY",
+        "kaufbar_text": "PlayStation 5|PS5",
+        "max_preis": 805.00
+    },
+        # --- EURONICS (Kategorie-Überwachung mit UVP-Filter) ---
+    {
+        "name": "Euronics - PS5 Konsolen Kategorie",
+        "url": "https://www.euronics.de/spiele-und-konsolen-film-und-musik/playstation-5/spielekonsole/",
+        "ausverkauft_text": "Für die Filterung wurden keine Ergebnisse gefunden|leider nicht verfügbar|ausverkauft",
+        "kaufbar_text": "PlayStation 5|PS5",
+        "max_preis": 805.00
+    },
+
+    # --- MÜLLER (Kategorie-Überwachung) ---
+    {
+        "name": "Müller - PS5 Konsolen & Zubehör",
+        "url": "https://www.mueller.de/c/multi-media/playstation-5/",
+        "ausverkauft_text": "keine Artikel gefunden|online nicht verfügbar|ausverkauft",
+        "kaufbar_text": "Konsole",
+        "max_preis": 805.00
+    },
+
+    # --- SMYTHS TOYS (Kategorie-Überwachung) ---
+    {
+        "name": "Smyths Toys - PS5 Konsolen",
+        "url": "https://www.smythstoys.com/de/de-de/gaming/playstation/playstation-5-konsole-und-zubehoer/c/SM10040503",
+        "ausverkauft_text": "Nicht auf Lager|Ausverkauft|Derzeit nicht verfügbar",
+        "kaufbar_text": "PS5 Konsole",
+        "max_preis": 805.00
     }
 ]
 
