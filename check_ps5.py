@@ -42,13 +42,13 @@ SHOPS = [
         "max_preis": 705.00
     },
 
-    # --- SATURN (Mit UVP-Filter gegen teure Drittanbieter) ---
+    # --- EXPERT (Kategorie-Überwachung) ---
     {
-        "name": "Saturn - PS5 Digital Bundle (2 Controller)",
-        "url": "https://www.saturn.de/de/product/_sony-playstationr5-digital-edition-2x-dualsenser-wireless-controller-bundle-3020826.html",
-        "ausverkauft_text": "Online nicht verfügbar|Lieferung nicht möglich|Keine Lieferung|Online ausverkauft|Derzeit nicht lieferbar|Dieser Artikel ist bald wieder verfügbar",
-        "kaufbar_text": "In den Warenkorb",
-        "max_preis": 670.00
+        "name": "Expert - PS5 Konsolen Kategorie",
+        "url": "https://www.expert.de/shop/unsere-produkte/gaming-freizeit/sony-playstation/playstation-konsolen",
+        "ausverkauft_text": "KEIN_TREFFER_DUMMY",
+        "kaufbar_text": "In den Warenkorb|Online verfügbar",
+        "max_preis": 805.00
     },
     {
         "name": "Saturn - PS5 Disc Bundle (2 Controller)",
@@ -178,11 +178,13 @@ with sync_playwright() as p:
                 else:
                     ist_kaufbar = False
 
-            print(f"[{shop['name']}] Ausverkauft: {ist_ausverkauft} | Kaufbar: {ist_kaufbar}{preis_info}")
+               print(f"[{shop['name']}] Ausverkauft: {ist_ausverkauft} | Kaufbar: {ist_kaufbar}{preis_info}")
 
             if ist_kaufbar and not ist_ausverkauft and preis_ok:
                 sende_telegram(shop["name"], shop["url"], aktueller_preis)
-                
+
+            page.wait_for_timeout(1500)
+
         except Exception as e:
             print(f"[{shop['name']}] Fehler beim Laden: {e}")
 
