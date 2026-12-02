@@ -42,7 +42,7 @@ SHOPS = [
         "max_preis": 705.00
     },
 
-    # --- EXPERT (Kategorie-Überwachung) ---
+        # --- EXPERT (Kategorie-Überwachung) ---
     {
         "name": "Expert - PS5 Konsolen Kategorie",
         "url": "https://www.expert.de/shop/unsere-produkte/gaming-freizeit/sony-playstation/playstation-konsolen",
@@ -50,6 +50,7 @@ SHOPS = [
         "kaufbar_text": "In den Warenkorb|Online verfügbar",
         "max_preis": 805.00
     },
+    
     {
         "name": "Saturn - PS5 Disc Bundle (2 Controller)",
         "url": "https://www.saturn.de/de/product/_sony-playstationr5-2x-dualsenser-wireless-controller-bundle-3020823.html",
