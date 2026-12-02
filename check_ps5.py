@@ -42,11 +42,11 @@ SHOPS = [
         "max_preis": 705.00
     },
 
-        # --- EXPERT (Kategorie-Überwachung) ---
+        # --- Saturn (Mit UVP-Filter gegen teure Drittanbieter) ---
     {
-        "name": "Expert - PS5 Konsolen Kategorie",
-        "url": "https://www.expert.de/shop/unsere-produkte/gaming-freizeit/sony-playstation/playstation-konsolen",
-        "ausverkauft_text": "KEIN_TREFFER_DUMMY",
+        "name": "Saturn - PS5 Digital Edition",
+        "url": "https://www.saturn.de/de/product/_sony-playstationr5-digital-edition-slim-825-gb-3012188.htmlplaystation/playstation-konsolen",
+        "ausverkauft_text": "Online nicht verfügbar|Lieferung nicht möglich|Keine Lieferung|Online ausverkauft|Derzeit nicht lieferbar|Dieser Artikel ist bald wieder verfügbar",
         "kaufbar_text": "In den Warenkorb|Online verfügbar",
         "max_preis": 805.00
     },
@@ -55,7 +55,7 @@ SHOPS = [
         "name": "Saturn - PS5 Disc Bundle (2 Controller)",
         "url": "https://www.saturn.de/de/product/_sony-playstationr5-2x-dualsenser-wireless-controller-bundle-3020823.html",
         "ausverkauft_text": "Online nicht verfügbar|Lieferung nicht möglich|Keine Lieferung|Online ausverkauft|Derzeit nicht lieferbar|Dieser Artikel ist bald wieder verfügbar",
-        "kaufbar_text": "In den Warenkorb",
+        "kaufbar_text": "In den Warenkorb|Online verfügbar",
         "max_preis": 705.00
     },    
     
