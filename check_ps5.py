@@ -9,7 +9,7 @@ SHOPS = [
     {
         "name": "PS Direct - PS5 Konsole (1 TB Disc)",
         "url": "https://www.playstation.com/de-de/ps5/1-tb-disc/",
-        "ausverkauft_text": "Nicht zum Kauf erhältlich",
+        "ausverkauft_text": "kaka",#Nicht zum Kauf erhältlich
         "kaufbar_text": "In den Einkaufswagen|Warteschlange|Warterauman der Reihe"
     },
     {
