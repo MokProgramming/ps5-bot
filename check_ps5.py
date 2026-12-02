@@ -102,14 +102,19 @@ def sende_telegram(shop_name, url, preis=None):
     elif "saturn.de" in url:
         buttons.append([{"text": "⚡ Direkt zur Saturn-Kasse", "url": "https://saturn.de"}])
 
-    daten = urllib.parse.urlencode({
+    payload = {
         "chat_id": CHAT_ID,
         "text": nachricht,
-        "disable_web_page_preview": "true",
-        "reply_markup": json.dumps({"inline_keyboard": buttons})
-    }).encode()
+        "disable_web_page_preview": True,
+        "reply_markup": {"inline_keyboard": buttons}
+    }
     
-    req = urllib.request.Request(TG_URL, data=daten)
+    daten = json.dumps(payload).encode("utf-8")
+    req = urllib.request.Request(
+        TG_URL, 
+        data=daten, 
+        headers={"Content-Type": "application/json"}
+    )
     urllib.request.urlopen(req)
 
 def finde_preis(text):
