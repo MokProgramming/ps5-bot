@@ -59,14 +59,22 @@ SHOPS = [
         "max_preis": 705.00
     },    
     
-    # --- EXPERT (Kategorie-Überwachung) ---
+        # --- EXPERT (Direkte Produktseiten) ---
     {
-        "name": "Expert - PS5 Konsolen Kategorie",
-        "url": "https://www.expert.de/shop/unsere-produkte/gaming-freizeit/sony-playstation/playstation-konsolen",
-        "ausverkauft_text": "KEIN_TREFFER_DUMMY",
-        "kaufbar_text": "PlayStation 5|PS5",
-        "max_preis": 805.00
+        "name": "Expert - PS5 Slim mit Laufwerk",
+        "url": "https://www.expert.de/shop/unsere-produkte/gaming-freizeit/sony-playstation/playstation-konsolen/11364209744-playstation-5-modellgruppe-slim-mit-laufwerk.html",
+        "ausverkauft_text": "Aktuell nicht verfügbar|Leider nicht mehr verfügbar|Produkt ist Ausverkauft",
+        "kaufbar_text": "In den Warenkorb|Online verfügbar",
+        "max_preis": 700.00
     },
+    {
+        "name": "Expert - PS5 Digital Bundle (2 Controller)",
+        "url": "https://www.expert.de/shop/unsere-produkte/gaming-freizeit/sony-playstation/playstation-konsolen/11364216744-playstation-r-5-digital-edition-inklusive-2-controller.html",
+        "ausverkauft_text": "Aktuell nicht verfügbar|Leider nicht mehr verfügbar|Produkt ist Ausverkauft",
+        "kaufbar_text": "In den Warenkorb|Online verfügbar",
+        "max_preis": 700.00
+    },
+
     # --- ALTERNATE (PS5 Konsolen & Zubehör Kategorie mit Preisfilter) ---
     {
         "name": "Alternate - PS5 Konsolen Kategorie",
