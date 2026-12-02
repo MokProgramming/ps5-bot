@@ -128,13 +128,15 @@ def sende_telegram(shop_name, url, preis=None):
     urllib.request.urlopen(req)
 
 def finde_preis(text):
-    treffer = re.findall(r'(\d{3,4})[.,](\d{2})\s*€|€\s*(\d{3,4})[.,](\d{2})', text)
+    treffer = re.findall(r'(\d{3,4})[.,](\d{2}|-)\s*€?|€\s*(\d{3,4})[.,](\d{2}|-)', text)
     preise = []
     for t in treffer:
         if t[0]:
-            preise.append(float(f"{t[0]}.{t[1]}"))
+            cent = "00" if t[1] == "-" else t[1]
+            preise.append(float(f"{t[0]}.{cent}"))
         elif t[2]:
-            preise.append(float(f"{t[2]}.{t[3]}"))
+            cent = "00" if t[3] == "-" else t[3]
+            preise.append(float(f"{t[2]}.{cent}"))
     konsolen_preise = [p for p in preise if p >= 350]
     return min(konsolen_preise) if konsolen_preise else None
 
