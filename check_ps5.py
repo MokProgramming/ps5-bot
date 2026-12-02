@@ -10,19 +10,19 @@ SHOPS = [
         "name": "PS Direct - PS5 Konsole (1 TB Disc)",
         "url": "https://www.playstation.com/de-de/ps5/1-tb-disc/",
         "ausverkauft_text": "Nicht zum Kauf erhältlich",
-        "kaufbar_text": "In den Einkaufswagen"
+        "kaufbar_text": "In den Einkaufswagen|Warteschlange|Warterauman der Reihe"
     },
     {
         "name": "PS Direct - PS5 Bundle (2 Controller)",
         "url": "https://www.playstation.com/de-de/ps5/1-tb-disc/product/two-dualsense-wireless-controllers-bundle/",
         "ausverkauft_text": "Nicht zum Kauf erhältlich",
-        "kaufbar_text": "In den Einkaufswagen"
+        "kaufbar_text": "In den Einkaufswagen|Warteschlange|Warterauman der Reihe"
     },
     {
         "name": "PS Direct - PS5 Pro (2 TB)",
         "url": "https://www.playstation.com/de-de/ps5/ps5-pro/buy-now/",
         "ausverkauft_text": "Nicht zum Kauf erhältlich",
-        "kaufbar_text": "In den Einkaufswagen"
+        "kaufbar_text": "In den Einkaufswagen|Warteschlange|Warterauman der Reihe"
     },
 
     # --- MEDIAMARKT (Mit UVP-Filter gegen teure Drittanbieter) ---
@@ -135,7 +135,7 @@ with sync_playwright() as p:
     for shop in SHOPS:
         try:
             page.goto(shop["url"], wait_until="domcontentloaded", timeout=30000)
-            wartezeit = 3000 if ("mediamarkt" in shop["url"] or "saturn" in shop["url"]) else 1500
+            wartezeit = 3000 if any(s in shop ["url"] for s in ["playstation.com", "mediamarkt", "saturn"]) else 1500
             page.wait_for_timeout(wartezeit)
             
             seiten_text = page.inner_text("body")
