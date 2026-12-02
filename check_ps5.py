@@ -9,20 +9,20 @@ SHOPS = [
     {
         "name": "PS Direct - PS5 Konsole (1 TB Disc)",
         "url": "https://www.playstation.com/de-de/ps5/1-tb-disc/",
-        "ausverkauft_text": "kaka",#Nicht zum Kauf erhältlich
-        "kaufbar_text": "In den Einkaufswagen|Warteschlange|Warterauman der Reihe"
+        "ausverkauft_text": "Nicht zum Kauf erhältlich",
+        "kaufbar_text": "In den Einkaufswagen|Warteschlange|Warteraum|an der Reihe"
     },
     {
         "name": "PS Direct - PS5 Bundle (2 Controller)",
         "url": "https://www.playstation.com/de-de/ps5/1-tb-disc/product/two-dualsense-wireless-controllers-bundle/",
         "ausverkauft_text": "Nicht zum Kauf erhältlich",
-        "kaufbar_text": "In den Einkaufswagen|Warteschlange|Warterauman der Reihe"
+        "kaufbar_text": "In den Einkaufswagen|Warteschlange|Warteraum|an der Reihe"
     },
     {
         "name": "PS Direct - PS5 Pro (2 TB)",
         "url": "https://www.playstation.com/de-de/ps5/ps5-pro/buy-now/",
         "ausverkauft_text": "Nicht zum Kauf erhältlich",
-        "kaufbar_text": "In den Einkaufswagen|Warteschlange|Warterauman der Reihe"
+        "kaufbar_text": "In den Einkaufswagen|Warteschlange|Warteraum|an der Reihe"
     },
 
     # --- MEDIAMARKT (Mit UVP-Filter gegen teure Drittanbieter) ---
