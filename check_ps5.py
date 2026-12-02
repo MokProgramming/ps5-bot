@@ -145,6 +145,7 @@ with sync_playwright() as p:
             page.wait_for_timeout(wartezeit)
             
             seiten_text = page.inner_text("body")
+            print(f"[{shop['name']}] Text-Vorschau: {seiten_text[:300].replace(chr(10), ' ')}")
             ist_ausverkauft = any(t.strip().lower() in seiten_text.lower() for t in shop["ausverkauft_text"].split("|"))
             ist_kaufbar = any(t.strip().lower() in seiten_text.lower() for t in shop["kaufbar_text"].split("|"))
 
