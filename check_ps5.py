@@ -62,7 +62,7 @@ SHOPS = [
     # --- EXPERT (Kategorie-Überwachung) ---
     {
         "name": "Expert - PS5 Konsolen Kategorie",
-        "url": "https://expert.de",
+        "url": "https://www.expert.de/shop/unsere-produkte/gaming-freizeit/sony-playstation/playstation-konsolen",
         "ausverkauft_text": "KEIN_TREFFER_DUMMY",
         "kaufbar_text": "PlayStation 5|PS5",
         "max_preis": 805.00
@@ -142,7 +142,7 @@ with sync_playwright() as p:
     for shop in SHOPS:
         try:
             page.goto(shop["url"], wait_until="domcontentloaded", timeout=30000)
-            wartezeit = 3000 if any(s in shop ["url"] for s in ["playstation.com", "mediamarkt", "saturn"]) else 1500
+            wartezeit = 5000 if any(s in shop ["url"] for s in ["playstation.com", "mediamarkt", "saturn"]) else 1500
             page.wait_for_timeout(wartezeit)
             
             seiten_text = page.inner_text("body")
