@@ -179,7 +179,7 @@ with sync_playwright() as p:
                 else:
                     ist_kaufbar = False
 
-               print(f"[{shop['name']}] Ausverkauft: {ist_ausverkauft} | Kaufbar: {ist_kaufbar}{preis_info}")
+            print(f"[{shop['name']}] Ausverkauft: {ist_ausverkauft} | Kaufbar: {ist_kaufbar}{preis_info}")
 
             if ist_kaufbar and not ist_ausverkauft and preis_ok:
                 sende_telegram(shop["name"], shop["url"], aktueller_preis)
