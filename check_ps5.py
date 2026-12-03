@@ -152,7 +152,12 @@ with sync_playwright() as p:
     for shop in SHOPS:
         try:
             page.goto(shop["url"], wait_until="domcontentloaded", timeout=30000)
-            wartezeit = 5000 if any(s in shop ["url"] for s in ["playstation.com", "mediamarkt", "saturn"]) else 1500
+            if "saturn" in shop["url"]:
+                wartezeit = 5000
+            elif any(s in shop["url"] for s in ["playstation.com", "mediamarkt"]):
+                wartezeit = 3000
+            else:
+                wartezeit = 1500
             page.wait_for_timeout(wartezeit)
             
             seiten_text = page.inner_text("body")
